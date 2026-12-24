@@ -36,3 +36,7 @@ python3 tools/pack.py   # viewer.html 갱신, zip 생성
 ```
 
 스크린샷은 Playwright가 설치된 환경에서 `cd tools && npm install && npm run shots`로 찍습니다.
+
+## 브리다의 아버지
+
+`father/`에 있습니다. 자세한 내용은 [father/README.md](father/README.md)를 보세요.
