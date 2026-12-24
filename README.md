@@ -44,3 +44,7 @@ python3 tools/pack.py   # viewer.html 갱신, zip 생성
 ## 사막도적 잡몹
 
 `bandit/`에 있습니다. 자세한 내용은 [bandit/README.md](bandit/README.md)를 보세요.
+
+## 비대칭 사슴뼈 야수신
+
+`deity/`에 있습니다. 자세한 내용은 [deity/README.md](deity/README.md)를 보세요.
