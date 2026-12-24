@@ -40,3 +40,7 @@ python3 tools/pack.py   # viewer.html 갱신, zip 생성
 ## 브리다의 아버지
 
 `father/`에 있습니다. 자세한 내용은 [father/README.md](father/README.md)를 보세요.
+
+## 사막도적 잡몹
+
+`bandit/`에 있습니다. 자세한 내용은 [bandit/README.md](bandit/README.md)를 보세요.
