@@ -1,0 +1,12 @@
+{
+  "name": "brida-tools",
+  "private": true,
+  "scripts": {
+    "bundle": "esbuild view.js --bundle --minify --outfile=../work/view.b.js",
+    "shots": "npm run bundle && node shot.cjs shots_all.json && node shot.cjs shots_head.json"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  }
+}
