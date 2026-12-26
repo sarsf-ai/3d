@@ -52,3 +52,7 @@ python3 tools/pack.py   # viewer.html 갱신, zip 생성
 ## 숲의 늑대
 
 `wolf/`에 있습니다. 자세한 내용은 [wolf/README.md](wolf/README.md)를 보세요.
+
+## 새끼늑대
+
+`wolf_pup/`에 있습니다. 자세한 내용은 [wolf_pup/README.md](wolf_pup/README.md)를 보세요.
