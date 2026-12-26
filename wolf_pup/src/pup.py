@@ -71,12 +71,12 @@ def paint(name,X,n,rnd):
         f=d>100;a=ax-EYE[0];b=u-EYE[1];s=np.sign(x)
         c=over(c,C(253,254,255),ell(a,b,-3,18.5,8,3.6,2.)*f)                                     # brow spot
         c=over(c,C(226,214,250),ell(a,b,12,-19,8.5,4.6,5.)*.75*f)                                 # blush
-        lid=9.6-.030*(a+2)**2-.10*a                                                                   # upper lid: low and sloping outward, soft rather than fierce
+        lid=4.2-.026*(a+1)**2-.06*a                                                                   # upper lid: lowered over the iris, relaxed and slightly sleepy
         ink=C(48,38,44);A=lambda e,q:np.minimum(e,(lid+q-b)/.35+.5)*f
         c=over(c,ink,A(ell(a,b,0,0,13.2,13.2),2.3))
         g=sm(b,-10,8)[:,None];k=np.clip(A(ell(a,b,0,-.6,11.7,11.6),0),0,1)[:,None];c=c*(1-k)+(C(104,206,214)*(1-g)+C(44,104,124)*g)*k
-        c=over(c,ink,A(ell(a,b,-.4,-.3,8.7,9.4),0));c=over(c,C(255,255,255),A(ell(x,u,s*EYE[0]-3.8,EYE[1]+3.4,3.7,3.9),0));c=over(c,C(255,255,255),ell(x,u,s*EYE[0]+4.4,EYE[1]-5.4,2.1,2.1)*f)
-        c=over(c,C(150,140,142),np.minimum(.5-(abs(b-lid-5.2)-.35)/.5,.7)*(abs(a+.5)<7)*f)                # lid crease
+        c=over(c,ink,A(ell(a,b,-.4,-.3,8.7,9.4),0));c=over(c,C(255,255,255),A(ell(x,u,s*EYE[0]-3.8,EYE[1]-.2,3.2,3.2),0));c=over(c,C(255,255,255),ell(x,u,s*EYE[0]+4.2,EYE[1]-6.2,1.7,1.7)*f)
+        c=over(c,C(150,140,142),np.minimum(.5-(abs(b-lid-5.4)-.45)/.5,.8)*(abs(a+.5)<9)*f)                # lid crease
         um=170+.0125*(d-164)**2;c=over(c,C(70,58,66),(.5-(abs(u-um)-.75)/.4)*(d>143)*(ax>.6));c=over(c,C(70,58,66),(.5-(ax-.7)/.35)*(d>170)*(u>170+.0125*(d-164)**2))   # closed, smiling mouth
     if 'paw' in name:
         q=30.5;fr=d>(56 if name[:4]=='fore' else -70);k=np.minimum.reduce([abs(ax-q-o) for o in(-8.5,0,8.5)]);c=over(c,C(120,110,112),(.5-(k-.6)/.35)*fr*(u<21)*(u>2)*(n[2]>.2))
