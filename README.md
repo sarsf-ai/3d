@@ -56,3 +56,7 @@ python3 tools/pack.py   # viewer.html 갱신, zip 생성
 ## 새끼늑대
 
 `wolf_pup/`에 있습니다. 자세한 내용은 [wolf_pup/README.md](wolf_pup/README.md)를 보세요.
+
+## 노련한 총잡이
+
+`gunslinger/`에 있습니다. 자세한 내용은 [gunslinger/README.md](gunslinger/README.md)를 보세요.
