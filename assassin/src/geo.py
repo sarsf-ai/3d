@@ -182,7 +182,7 @@ def straps(P):
         b.lofts([Ti,T,B,Bi],False);P.append(b)
     for p in P:      # throwing daggers lie on the chest, over the belts
         if p.name[:6]=='dagger':
-            v=np.array(p.v);L=m.ray.intersects_location(np.c_[v[:,:2],np.full(len(v),200.)],np.tile((0,0,-1.),(len(v),1)),multiple_hits=False);z=np.polyfit(v[L[1],1],L[0][:,2],1);p.v=[(x,y,np.polyval(z,y)+4+(d-56)) for x,y,d in p.v]
+            v=np.array(p.v);L=m.ray.intersects_location(np.c_[v[:,:2],np.full(len(v),200.)],np.tile((0,0,-1.),(len(v),1)),multiple_hits=False);z=np.polyfit(v[L[1],1],L[0][:,2],1);p.v=[(x,y,np.polyval(z,y)+2.6+(d-56)*.8) for x,y,d in p.v]
     return P
 def tris(f):return [f] if len(f)==3 else [(f[0],f[i],f[i+1]) for i in range(1,len(f)-1)]
 def coords(p,n):

@@ -39,14 +39,14 @@ def reject(k,n,art,v,ink):
     if c=='leather':bad|=d((R-B<4)&(V>52)&near)
     if k=='cape':bad|=d((V>112)&(R-G>-20),3)
     if k=='jambiya':bad|=d((V>205)&(R>150),2)
-    if k=='guard':bad|=d(V>165,1)
+    if k in('guard','scabbard'):bad|=d(V>165,1)
     if c=='skin':bad|=d((R-B<20)&(V>50)&near,1)
     return bad
 def fill(art,e,soft=0,seed=None):
     _,(iy,ix)=nd.distance_transform_edt(~(e if seed is None or not seed.any() else seed),return_indices=True);f=art[iy,ix];f[e]=art[e]
     if soft:k=np.clip(nd.distance_transform_edt(~e)/6,0,1)[...,None].astype(np.float32);f=f*(1-k)+cv2.GaussianBlur(f,(0,0),soft)*k      # blur only what was filled in
     return f
-def sources(P):
+def sources(P,masks=None):
     ids=idmaps(P);src={};nm={p.name:i for i,p in enumerate(P)}
     for n in geo.VO:
         full=geo.ART[n][...,:3].astype(np.float32);full=np.clip(full+(full-cv2.GaussianBlur(full,(0,0),2.4))*.7,0,255)
@@ -54,6 +54,7 @@ def sources(P):
             if p.views[n]<=0:continue
             v=(ids[n]==pi)&geo.MASK[n]
             if n=='side':v&=~(SIDEARM|SIDEKNIFE)
+            if n=='side' and geo.base(p)=='coat':v&=Y_>430      # the painted hip belts
             if not v.any():continue
             ys,xs=np.nonzero(v);y0,x0=max(ys.min()-20,0),max(xs.min()-20,0);sl=np.s_[y0:ys.max()+21,x0:xs.max()+21];art=full[sl];v=v[sl];k=geo.base(p)
             small=k in('hand','buckle','guard','strap','flask','case','dagger','hidden','jambiya','lame','tail')
@@ -63,11 +64,12 @@ def sources(P):
             if e.sum()<40:e=nd.binary_erosion(v,iterations=1)
             if e.sum()<10:continue
             sd=nd.binary_erosion(e,iterations=3);sd=sd if sd.sum()>60 else e;f=fill(art,e,7,sd);conf=np.exp(-np.maximum(nd.distance_transform_edt(~e)-8,0)/16).astype(np.float32);g=f.copy();e1=part(True);g[e1]=art[e1]
+            if masks is not None:masks[n,pi]=(e,e1)
             src[n,pi]=(f,g,(geo.VO[n][0]+x0/K,geo.VO[n][1]+y0/K),conf)
     for a,i in nm.items():
         if a.endswith('_L') and ('side',nm.get(a[:-1]+'R',-1)) in src:src['side',i]=src['side',nm[a[:-1]+'R']]
     return src
-INNER=dict(coat=.45,cape=.8)
+INNER=dict(hood=.1,coat=.45,cape=.8)
 def bake(P,TR,size):
     src=sources(P);tex=np.zeros((size,size,3),np.float32);done=np.zeros((size,size),bool);best=np.full((size,size),-9.);off=[(a,b) for a in(-.33,0,.33) for b in(-.33,0,.33)];cache={}
     C={(n,i):geo.coords(p,n)/K+geo.VO[n] for n in geo.VO for i,p in enumerate(P)}

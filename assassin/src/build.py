@@ -146,13 +146,18 @@ def clip(name,D,drop=0):
         for pb in ro.pose.bones:pb.keyframe_insert('rotation_quaternion',frame=f);pb.keyframe_insert('location',frame=f)
     t=ro.animation_data.nla_tracks.new();t.name=name;t.strips.new(name,0,a);ro.animation_data.action=None;t.mute=True
 sc.render.fps=30
-clip('Arms',dict(LeftUpperArm=[(Y,-38)],LeftLowerArm=[(Y,-60)],LeftHand=[(Y,-15)],RightUpperArm=[(Y,-44)],RightLowerArm=[(X,-80)],RightFingers=[(Y,-50)],RightThumb=[(Y,-20)],Head=[(Z,35)],Chest=[(Z,10)]))
-clip('Crouch',dict(Hips=[(X,12)],Spine=[(X,12)],Head=[(X,-18)],LeftUpperLeg=[(X,-85)],LeftLowerLeg=[(X,95)],LeftFoot=[(X,-22)],RightUpperLeg=[(X,-20)],RightLowerLeg=[(X,80)],RightFoot=[(X,-5)],RightToes=[(X,-40)],LeftUpperArm=[(Y,35),(X,-25)],RightUpperArm=[(Y,-35),(X,20)],LeftLowerArm=[(X,-50)],RightLowerArm=[(X,-50)],Cape1=[(X,-12)],Cape2=[(X,-12)],Cape3=[(X,-10)]),.33)
-clip('Step',dict(LeftUpperLeg=[(X,-30)],RightUpperLeg=[(X,25)],RightLowerLeg=[(X,25)],LeftUpperArm=[(Y,35),(X,25)],RightUpperArm=[(Y,-35),(X,-25)],LeftLowerArm=[(X,-20)],RightLowerArm=[(X,-25)],Spine=[(Z,8)]))
+def poses():
+    ro.animation_data_create()
+    clip('Arms',dict(LeftUpperArm=[(Y,-38)],LeftLowerArm=[(Y,-60)],LeftHand=[(Y,-15)],RightUpperArm=[(Y,-44)],RightLowerArm=[(X,-80)],RightFingers=[(Y,-50)],RightThumb=[(Y,-20)],Head=[(Z,35)],Chest=[(Z,10)]))
+    clip('Crouch',dict(Hips=[(X,12)],Spine=[(X,12)],Head=[(X,-18)],LeftUpperLeg=[(X,-85)],LeftLowerLeg=[(X,95)],LeftFoot=[(X,-22)],RightUpperLeg=[(X,-20)],RightLowerLeg=[(X,80)],RightFoot=[(X,-5)],RightToes=[(X,-40)],LeftUpperArm=[(Y,35),(X,-25)],RightUpperArm=[(Y,-35),(X,20)],LeftLowerArm=[(X,-50)],RightLowerArm=[(X,-50)],Cape1=[(X,-12)],Cape2=[(X,-12)],Cape3=[(X,-10)]),.33)
+    clip('Step',dict(LeftUpperLeg=[(X,-30)],RightUpperLeg=[(X,25)],RightLowerLeg=[(X,25)],LeftUpperArm=[(Y,35),(X,25)],RightUpperArm=[(Y,-35),(X,-25)],LeftLowerArm=[(X,-20)],RightLowerArm=[(X,-25)],Spine=[(Z,8)]))
+def unpose():
+    for t in list(ro.animation_data.nla_tracks):ro.animation_data.nla_tracks.remove(t)
+    for a in list(bpy.data.actions):bpy.data.actions.remove(a)
+    for pb in ro.pose.bones:pb.rotation_quaternion=(1,0,0,0);pb.location=(0,0,0)
+    ro.animation_data_clear()
+poses()
 for o,n in(([ro,ob,ol],''),([ro,ob],'_plain'),([ro,low],'_270')):export(o,geo.WORK+'rigtest'+n,True)
-for t in list(ro.animation_data.nla_tracks):ro.animation_data.nla_tracks.remove(t)
-for a in list(bpy.data.actions):bpy.data.actions.remove(a)
-for pb in ro.pose.bones:pb.rotation_quaternion=(1,0,0,0);pb.location=(0,0,0)
-ro.animation_data_clear()
+unpose()
 for o,n in J:export(o,f'{OUT}/{n}',fbx=True)
 bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=OUT+'/assassin.blend')

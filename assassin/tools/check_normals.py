@@ -1,7 +1,7 @@
 """signed volume of every mesh in the GLBs: negative means the faces point inwards"""
 import os,sys,bpy,bmesh
 R=os.path.dirname(os.path.abspath(__file__))+'/../';bad=0
-for f in('assassin','assassin_outline','assassin_270tris','shamshir','jambiya','throwing_dagger'):
+for f in('assassin','assassin_outline','assassin_270tris','assassin_high','assassin_high_outline','shamshir','jambiya','throwing_dagger'):
     bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=R+f+'.glb')
     for o in bpy.data.objects:
         if o.type!="MESH" or o.name=="Icosphere":continue
